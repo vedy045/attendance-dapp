@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Attendance DApp</title>
+<style>
+:root{--ink:#17212b;--muted:#5b6773;--line:#d5dce3;--accent:#0b6e4f;--bg:#f5f7f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main,header>div{max-width:1000px;margin:auto;padding:16px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:1.4rem}h2{margin:0 0 12px;font-size:1.1rem}h3{margin:18px 0 4px;font-size:1rem}
+p{margin:4px 0 10px}.muted{color:var(--muted);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+section{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px;min-width:0}
+label{display:block;font-size:.9rem;margin:8px 0 2px}
+input,select,button{font:inherit;padding:8px 10px;border-radius:6px;border:1px solid #9aa7b3;width:100%}
+button{background:var(--accent);color:#fff;border-color:var(--accent);margin-top:10px;cursor:pointer}
+button.alt{background:#fff;color:var(--accent)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+#msg{padding:10px 12px;border-radius:6px;background:#e6eef5;overflow-wrap:anywhere}
+#msg.ok{background:#dff3e8}#msg.bad{background:#fde4e1}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+code{overflow-wrap:anywhere;font-size:.85rem}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div><h1>Attendance DApp</h1>
+<p class="muted">Attendance records that can be corrected, but never secretly changed.</p></div></header>
+<main>
+<section>
+<h2>Connect</h2>
+<div class="grid">
+<div><label for="address">Contract address</label><input id="address" placeholder="0x..." spellcheck="false">
+<button id="connectWallet">Connect with MetaMask</button></div>
+<div id="localBox"><label for="account">Local test account</label><select id="account"></select>
+<button id="connectLocal" class="alt">Connect to local test chain</button></div>
+</div>
+<p id="who" class="muted">Not connected.</p>
+<p id="msg" role="status">Connect to begin.</p>
+</section>
+
+<div class="grid" id="panels" hidden>
+<section id="adminPanel"><h2>Admin</h2>
+<form id="fLecturer"><h3>Add a lecturer</h3><label>Lecturer wallet<input name="wallet" required></label><button>Add lecturer</button></form>
+<form id="fCourse"><h3>Assign a course</h3><label>Course code<input name="course" required></label><label>Lecturer wallet<input name="wallet" required></label><button>Assign course</button></form>
+<form id="fStudent"><h3>Register and enrol a student</h3>
+<p class="muted">The registration number and secret stay in this browser. Only their combined hash is sent. Keep the secret safe, because the same one is needed to look a student up.</p>
+<label>Registration number<input name="reg" required></label><label>Institution secret<input name="salt" type="password" minlength="12" autocomplete="off" required></label><label>Student wallet<input name="wallet" required></label><label>Course code<input name="course" required></label><button>Register and enrol</button></form>
+</section>
+
+<section id="lecturerPanel"><h2>Lecturer</h2>
+<form id="fOpen"><h3>Open a session</h3><label>Course code<input name="course" required></label><label>Minutes open (1 to 240)<input name="minutes" type="number" min="1" max="240" value="15" required></label><button>Open session</button></form>
+<form id="fClose"><h3>Close a session early</h3><label>Session number<input name="session" type="number" min="1" required></label><button class="alt">Close session</button></form>
+<form id="fCorrect"><h3>Correct a record</h3><label>Session number<input name="session" type="number" min="1" required></label><label>Student reference<input name="ref" required pattern="0x[0-9a-fA-F]{64}"></label>
+<label>New status<select name="status"><option value="1">Present</option><option value="2">Late</option><option value="3">Absent</option><option value="4">Excused</option></select></label>
+<label>Reason<input name="reason" required></label><p class="muted">Only a hash of the reason goes on-chain. Keep the wording in your own records.</p><button>Add correction</button></form>
+</section>
+
+<section id="studentPanel"><h2>Student</h2>
+<p>Your reference: <code id="myRef">not registered</code></p>
+<form id="fCheck"><h3>Check in</h3><label>Session number<input name="session" type="number" min="1" required></label><button>Check in</button></form>
+</section>
+</div>
+
+<section id="audit" hidden><h2>Audit trail</h2>
+<p class="muted">Every record is kept. A correction points to the record it replaces.</p>
+<h3>Sessions</h3><div class="scroll"><table><thead><tr><th>No.</th><th>Course hash</th><th>Lecturer</th><th>Opened</th><th>Closes</th></tr></thead><tbody id="sessions"></tbody></table></div>
+<h3>Records</h3><div class="scroll"><table><thead><tr><th>No.</th><th>Session</th><th>Student reference</th><th>Status</th><th>Time</th><th>Recorded by</th><th>Corrects</th></tr></thead><tbody id="records"></tbody></table></div>
+<button id="refresh" class="alt">Refresh</button></section>
+</main>
+<script src="/ethers.js"></script><script src="/app.js"></script>
+</body></html>
