@@ -6,6 +6,9 @@ const web = path.join(__dirname, "..", "web");
 const files = {
   "/": [path.join(web, "index.html"), "text/html"],
   "/app.js": [path.join(web, "app.js"), "text/javascript"],
+  "/deploy": [path.join(web, "deploy.html"), "text/html"],
+  "/deploy.js": [path.join(web, "deploy.js"), "text/javascript"],
+  "/contract.json": [path.join(__dirname, "..", "artifacts/contracts/Attendance.sol/Attendance.json"), "application/json"],
   "/abi.json": [path.join(web, "abi.json"), "application/json"],
   "/local.json": [path.join(web, "local.json"), "application/json"],
   "/ethers.js": [path.join(__dirname, "..", "node_modules/ethers/dist/ethers.umd.min.js"), "text/javascript"],
