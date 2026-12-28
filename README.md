@@ -1,7 +1,18 @@
 # Attendance DApp
 
 Built with AI help (Claude) from the concept design "Blockchain-Based Attendance Management System".
-Not yet deployed to a public network.
+
+## Deployment
+
+| Item | Value |
+|---|---|
+| Network | Sepolia public test network (chain 11155111) |
+| Contract | [0x933eB04fDb914E3fD2057dBb2fd3A3c19063c0E0](https://sepolia.etherscan.io/address/0x933eB04fDb914E3fD2057dBb2fd3A3c19063c0E0) |
+| Deployment transaction | [0xa7b045e1…85f541](https://sepolia.etherscan.io/tx/0xa7b045e13e405c9c7572dbbf7819f91f289d3c9a07e22914f2c5919b5885f541) |
+| Block and time | 12430774, 28 December 2026, 15:36 UTC |
+| Admin wallet | 0x3400ea4Dc6e6ecfeFc29EF8598F02c304A613949 |
+
+The deployed bytecode was compared with a local build of `contracts/Attendance.sol` (Solidity 0.8.28, optimizer on, 200 runs) and matches. The source is not published on Etherscan yet.
 
 ## What it does
 
@@ -27,15 +38,13 @@ Use three terminals, all in this folder. Run `npm install` first if `node_module
 
 Use Account 0 as admin, 1 as lecturer and 2 as student. This is a private test chain. It disappears when Terminal 1 stops, so it is not a public deployment.
 
-## Deploy it yourself on Sepolia
+## Use the Sepolia contract
 
-1. In MetaMask, use a wallet that holds no real money. Switch to Sepolia and get free test ETH from a faucet. Never share the recovery phrase or put a private key in this project.
-2. Open https://remix.ethereum.org, create `Attendance.sol` and paste in `contracts/Attendance.sol`.
-3. Compile with version 0.8.28.
-4. In Deploy & Run, choose the injected provider (MetaMask) and check that it shows chain 11155111. Deploy and confirm in MetaMask.
-5. Save the contract address and transaction hash. Look both up on https://sepolia.etherscan.io.
-6. Run `npm run web`, open the page in the browser that has MetaMask, paste the address and connect.
-7. Use separate MetaMask accounts for admin, lecturer and student. Each needs a little test ETH.
+1. Run `npm run web` and open http://localhost:5173 in the browser that has MetaMask.
+2. Switch MetaMask to Sepolia. The contract address is already filled in. Click **Connect with MetaMask**.
+3. Use separate MetaMask accounts for admin, lecturer and student. Each needs a little test ETH from a faucet.
+
+To deploy a new copy, open http://localhost:5173/deploy. The wallet used becomes that copy's admin. Never share a recovery phrase or put a private key in this project.
 
 ## Evidence to save
 
