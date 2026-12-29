@@ -8,6 +8,8 @@ const files = {
   "/app.js": [path.join(web, "app.js"), "text/javascript"],
   "/deploy": [path.join(web, "deploy.html"), "text/html"],
   "/deploy.js": [path.join(web, "deploy.js"), "text/javascript"],
+  "/run": [path.join(web, "run.html"), "text/html"],
+  "/run.js": [path.join(web, "run.js"), "text/javascript"],
   "/contract.json": [path.join(__dirname, "..", "artifacts/contracts/Attendance.sol/Attendance.json"), "application/json"],
   "/abi.json": [path.join(web, "abi.json"), "application/json"],
   "/local.json": [path.join(web, "local.json"), "application/json"],
