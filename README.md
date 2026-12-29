@@ -14,6 +14,22 @@ Built with AI help (Claude) from the concept design "Blockchain-Based Attendance
 
 The deployed bytecode was compared with a local build of `contracts/Attendance.sol` (Solidity 0.8.28, optimizer on, 200 runs) and matches. The source is not published on Etherscan yet.
 
+## Sepolia test run, 28 to 29 December 2026
+
+One person tested all three roles with separate accounts. The student is made up.
+
+| Step | Transaction |
+|---|---|
+| Student registered | [0x28fa13e2…992edd](https://sepolia.etherscan.io/tx/0x28fa13e2ec0d7b4f42ab0f029746a94ff107985750ed6dd3bafc795218992edd) |
+| Lecturer added | [0xa5042716…d83ad9](https://sepolia.etherscan.io/tx/0xa5042716e060a93627afaf80388bb64ab7e782ff6c53887ba78956bc42d83ad9) |
+| Course assigned | [0x76570d09…4b4928](https://sepolia.etherscan.io/tx/0x76570d096e32ad63d3748d942659e11ddeb01c8e88cb14d95319cdcdd44b4928) |
+| Student enrolled | [0xa4e251b7…8e13f2](https://sepolia.etherscan.io/tx/0xa4e251b796898ade8265ff276f52b22325315985e8be239ddc517b486e8e13f2) |
+| Session 1 opened for 60 minutes | [0x23bcbc70…95ef4c](https://sepolia.etherscan.io/tx/0x23bcbc70fa57e936793df2a26c68c91356bd8c320e8c1ef4e97ada2e9095ef4c) |
+| Record 1: student checked in, Present | [0xc9b1ec53…ecfd37](https://sepolia.etherscan.io/tx/0xc9b1ec5315ef2cd5e88c49c87ef486367b97452057a706c38a39412000ecfd37) |
+| Record 2: corrected to Late, linked to record 1 | [0x26f0f10f…037c3c](https://sepolia.etherscan.io/tx/0x26f0f10fbd92f82c90bd52c62687c641f4e7ec9db467231ca162aee219037c3c) |
+
+The "Lecturer added" step was sent twice by accident. The repeat changed nothing. The guided page for this run is http://localhost:5173/run.
+
 ## What it does
 
 | Who | Can do |
