@@ -13,6 +13,15 @@ const ERRORS = {
   AlreadyRecorded: "Attendance is already recorded for this session.",
   SameStatus: "The record already has that status.",
 };
+// InvalidInput can have several causes, so say what to check for each action.
+const INVALID_INPUT = {
+  setLecturer: "Enter a valid lecturer wallet address.",
+  assignCourse: "This wallet is not a lecturer yet. Use \"Add a lecturer\" first, then assign the course.",
+  registerStudent: "Enter a valid student wallet address.",
+  enrol: "This course has no lecturer yet. Use \"Assign a course\" first, then enrol the student.",
+  openSession: "A session must stay open for 1 to 240 minutes.",
+  correctAttendance: "Choose a status and enter a reason.",
+};
 const LOCAL_RPC = "http://127.0.0.1:8545";
 let abi, contract, me;
 
@@ -27,6 +36,7 @@ function explain(e) {
   let name = e.revert?.name;
   const data = e.data ?? e.info?.error?.data?.data ?? e.info?.error?.data;
   if (!name && typeof data === "string") name = contract?.interface.parseError(data)?.name;
+  if (name === "InvalidInput") return INVALID_INPUT[e.invocation?.method] ?? ERRORS[name];
   if (name) return ERRORS[name] ?? name;
   if (e.code === "ACTION_REJECTED") return "You cancelled the transaction.";
   return e.shortMessage ?? e.message;

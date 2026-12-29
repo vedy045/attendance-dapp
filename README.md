@@ -1,4 +1,4 @@
-# Attendance DApp
+# BlockAttend
 
 Built with AI help (Claude) from the concept design "Blockchain-Based Attendance Management System".
 
