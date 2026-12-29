@@ -12,7 +12,7 @@ Built with AI help (Claude) from the concept design "Blockchain-Based Attendance
 | Block and time | 12430774, 28 December 2026, 15:36 UTC |
 | Admin wallet | 0x3400ea4Dc6e6ecfeFc29EF8598F02c304A613949 |
 
-The deployed bytecode was compared with a local build of `contracts/Attendance.sol` (Solidity 0.8.28, optimizer on, 200 runs) and matches. The source is not published on Etherscan yet.
+The deployed bytecode was compared with a local build of `contracts/Attendance.sol` (Solidity 0.8.28, optimizer on, 200 runs) and matches. The source is verified on [Sourcify](https://repo.sourcify.dev/11155111/0x933eB04fDb914E3fD2057dBb2fd3A3c19063c0E0) as an exact match. It is not verified on Etherscan.
 
 ## Sepolia test run, 28 to 29 December 2026
 
