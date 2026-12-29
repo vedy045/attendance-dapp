@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="Segoe UI, Arial, sans-serif" fill="#17212b">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#33424f"/></marker></defs>
+<style>.b{fill:#fff;stroke:#33424f;stroke-width:1.5}.t{font-size:18px;font-weight:600}.s{font-size:14px;fill:#44525f}.l{stroke:#33424f;stroke-width:1.8;fill:none;marker-end:url(#a)}.n{font-size:14px;font-weight:600;fill:#0b6e4f}.z{font-size:14px;font-weight:600;fill:#5b6773}</style>
+<rect width="1200" height="760" fill="#fff"/>
+<text x="40" y="44" font-size="24" font-weight="700">BlockAttend architecture</text>
+<rect x="30" y="70" width="720" height="650" rx="10" fill="#f3f6f8" stroke="#c4ced6"/><text x="46" y="96" class="z">USER'S COMPUTER</text>
+<rect x="870" y="70" width="300" height="650" rx="10" fill="#eef6f2" stroke="#b9d6c8"/><text x="886" y="96" class="z">INTERNET</text>
+
+<rect x="60" y="120" width="220" height="80" rx="8" class="b"/><text x="76" y="152" class="t">Users</text><text x="76" y="177" class="s">Admin, Lecturer, Student</text>
+<rect x="60" y="290" width="280" height="120" rx="8" class="b"/><text x="76" y="322" class="t">Web page (Chrome)</text><text x="76" y="347" class="s">HTML, CSS, JavaScript</text><text x="76" y="368" class="s">ethers.js 6.18.0</text><text x="76" y="389" class="s">Main page and guided run page</text>
+<rect x="470" y="290" width="250" height="120" rx="8" class="b"/><text x="486" y="322" class="t">MetaMask 13.61</text><text x="486" y="347" class="s">Holds the keys and signs</text><text x="486" y="368" class="s">User approves each transaction</text>
+<rect x="60" y="500" width="280" height="80" rx="8" class="b"/><text x="76" y="532" class="t">Local web server</text><text x="76" y="557" class="s">Node.js 26, serve.js, port 5173</text>
+<rect x="470" y="500" width="250" height="100" rx="8" class="b" stroke-dasharray="6 4"/><text x="486" y="532" class="t">Off-chain records</text><text x="486" y="557" class="s">Names, reg. numbers, secret</text><text x="486" y="578" class="s">Kept by the school, not connected</text>
+<rect x="60" y="630" width="660" height="66" rx="8" class="b"/><text x="76" y="658" class="t">Development tools</text><text x="76" y="682" class="s">Hardhat 2.30.0 compiles Attendance.sol (Solidity 0.8.28), runs 19 tests and produces the ABI</text>
+
+<rect x="895" y="130" width="250" height="90" rx="8" class="b"/><text x="911" y="162" class="t">PublicNode RPC</text><text x="911" y="187" class="s">Reads for the guided run page</text>
+<rect x="895" y="300" width="250" height="90" rx="8" class="b"/><text x="911" y="332" class="t">MetaMask's Sepolia RPC</text><text x="911" y="357" class="s">Sends signed transactions</text>
+<rect x="895" y="480" width="250" height="210" rx="8" class="b"/><text x="911" y="512" class="t">Sepolia (11155111)</text>
+<rect x="911" y="530" width="218" height="142" rx="6" fill="#e3f1ea" stroke="#0b6e4f"/><text x="925" y="558" class="t">Attendance contract</text><text x="925" y="582" class="s">0x933eB04f…c063c0E0</text><text x="925" y="606" class="s">Roles, sessions, records</text><text x="925" y="628" class="s">Stored in contract state</text><text x="925" y="650" class="s">Events for each change</text>
+
+<path d="M170,200 V288" class="l"/><text x="180" y="250" class="n">1 Click</text>
+<path d="M340,350 H468" class="l"/><text x="349" y="338" class="n">2 EIP-1193</text>
+<path d="M720,345 H893" class="l"/><text x="760" y="333" class="n">3 JSON-RPC</text>
+<path d="M1020,390 V478" class="l"/><text x="1030" y="440" class="n">4 Transaction</text>
+<path d="M895,500 H852 V175 H893" class="l"/><text x="844" y="250" class="n" text-anchor="end">5 State, logs</text>
+<path d="M895,155 H310 V288" class="l"/><text x="440" y="145" class="n">6 Reads the new state (JSON-RPC over HTTPS)</text>
+<path d="M200,500 V412" class="l"/><text x="210" y="462" class="n">HTTP: page and abi.json</text>
+</svg>
